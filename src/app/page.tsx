@@ -57,7 +57,7 @@ const PRESETS = [
   },
   {
     name: 'Campus / SaaS RAG Q&A Bot',
-    taskType: 'rag_qa' as QualityRequirement extends never ? never : TaskType,
+    taskType: 'rag_qa' as TaskType,
     qualityRequirement: 'cheapest' as QualityRequirement,
     currentModelId: 'gpt-6.2-sol',
     requestsPerMonth: 60_000,
