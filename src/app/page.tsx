@@ -7,6 +7,7 @@ import {
   TaskType,
   getBestRecommendation,
 } from '@/lib/pricingEngine';
+import { parsePlainEnglishWorkload } from '@/lib/workloadParser';
 
 const TASK_LABELS: Record<TaskType, string> = {
   chat: 'Chat & Customer Support',
@@ -88,6 +89,10 @@ export default function HomePage() {
   const [cacheHitRate, setCacheHitRate] = useState<number>(0.5);
   const [isAsyncBatchEligible, setIsAsyncBatchEligible] = useState<boolean>(false);
 
+  // Plain-English Workload Intake State
+  const [naturalText, setNaturalText] = useState<string>('');
+  const [parseNotes, setParseNotes] = useState<string[]>([]);
+
   // Meterline Lead-Gen Capture State
   const [alertEmail, setAlertEmail] = useState<string>('');
   const [leadSubmitted, setLeadSubmitted] = useState<boolean>(false);
@@ -125,6 +130,30 @@ export default function HomePage() {
     setAvgOutputTokens(preset.avgOutputTokens);
     setCacheHitRate(preset.cacheHitRate);
     setIsAsyncBatchEligible(preset.isAsyncBatchEligible);
+    setParseNotes([]);
+  };
+
+  const handleParseWorkload = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!naturalText.trim()) return;
+
+    const parsed = parsePlainEnglishWorkload(naturalText);
+    if (parsed.currentModelId) setCurrentModelId(parsed.currentModelId);
+    if (parsed.taskType) setTaskType(parsed.taskType);
+    if (parsed.qualityRequirement) setQualityRequirement(parsed.qualityRequirement);
+    if (parsed.requestsPerMonth !== undefined) setRequestsPerMonth(parsed.requestsPerMonth);
+    if (parsed.avgInputTokens !== undefined) setAvgInputTokens(parsed.avgInputTokens);
+    if (parsed.avgOutputTokens !== undefined) setAvgOutputTokens(parsed.avgOutputTokens);
+    if (parsed.cacheHitRate !== undefined) setCacheHitRate(parsed.cacheHitRate);
+    if (parsed.isAsyncBatchEligible !== undefined) {
+      setIsAsyncBatchEligible(parsed.isAsyncBatchEligible);
+    }
+
+    setParseNotes(
+      parsed.confidenceNotes.length > 0
+        ? parsed.confidenceNotes
+        : ['No specific numbers or model names matched—try including volume (e.g., "50k chats/day") or model name.']
+    );
   };
 
   const handleLeadSubmit = (e: React.FormEvent) => {
@@ -191,7 +220,49 @@ export default function HomePage() {
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Left Inputs Panel */}
           <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 lg:col-span-7">
-            <h2 className="text-lg font-semibold text-white">1. Describe Your LLM Workload</h2>
+            {/* Plain-English Workload Intake */}
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="natural-workload"
+                  className="text-xs font-semibold uppercase tracking-wider text-emerald-400"
+                >
+                  Quick Paste: Describe Your Workload in Plain English
+                </label>
+                <span className="text-[11px] text-slate-500">Auto-fills fields below</span>
+              </div>
+              <form onSubmit={handleParseWorkload} className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="natural-workload"
+                  type="text"
+                  value={naturalText}
+                  onChange={(e) => setNaturalText(e.target.value)}
+                  placeholder='e.g. "50k support chats/day on GPT-6.3 Astra with 1,200 system tokens and 300 output tokens"'
+                  className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-slate-700"
+                >
+                  Auto-Fill
+                </button>
+              </form>
+
+              {parseNotes.length > 0 && (
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {parseNotes.map((note) => (
+                    <span
+                      key={note}
+                      className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300 ring-1 ring-emerald-500/20"
+                    >
+                      {note}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <h2 className="text-lg font-semibold text-white">1. Fine-Tune Your LLM Workload</h2>
 
             {/* Current Model & Task Type */}
             <div className="grid gap-4 sm:grid-cols-2">
