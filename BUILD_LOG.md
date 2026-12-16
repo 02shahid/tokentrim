@@ -16,12 +16,13 @@
 
 ## Day 3
 2026-12-17
-**Hours worked:** 3.0
-**Shipped today:** Built the deterministic multi-provider cost calculation and recommendation engine (`src/lib/pricingEngine.ts`) across 18 models, wrote Vitest unit tests (`src/lib/pricingEngine.test.ts`), created the interactive TokenTrim calculator UI with one-click scenario presets and Meterline lead capture (`src/app/page.tsx`), and wired up a plain-English workload intake parser (`src/lib/workloadParser.ts`) live on Vercel.
-**Learned:** Keeping the math engine purely deterministic (`pricingEngine.ts`) while isolating natural-language extraction (`workloadParser.ts`) prevents AI hallucinations from corrupting dollar estimates, and configuring `.npmrc` (`legacy-peer-deps=true`) keeps Vercel builds compatible with Vitest.
+**Hours worked:** 4.0
+**Shipped today:** Built the deterministic multi-provider cost calculation and recommendation engine (`src/lib/pricingEngine.ts`) across 18 models, wrote Vitest unit tests (`src/lib/pricingEngine.test.ts`), created the interactive TokenTrim calculator UI with one-click scenario presets and Meterline lead capture (`src/app/page.tsx`), wired up a plain-English workload intake parser (`src/lib/workloadParser.ts`), added a one-click copy-paste optimization config card (`src/components/ConfigSnippetCard.tsx`), built a 12-month run-rate and token volume summary card (`src/components/AnnualImpactCard.tsx`), fixed uneven column stretching with `items-start`, and deployed everything live on Vercel.
+**Learned:** Keeping the math engine purely deterministic (`pricingEngine.ts`) while isolating natural-language extraction (`workloadParser.ts`) prevents AI hallucinations from corrupting dollar estimates, configuring `.npmrc` (`legacy-peer-deps=true`) keeps Vercel builds compatible with Vitest, and applying `items-start` on responsive CSS grids prevents shorter columns from stretching with empty whitespace.
 **Stuck on:**
 - Hit a peer-dependency conflict on Vercel (`Command "npm install" exited with 1`) after adding Vitest locally with `--legacy-peer-deps`, resolved by committing `.npmrc` with `legacy-peer-deps=true`.
 - Accidentally created `.npmrc` in the parent folder above the Git repository root, causing `git add .npmrc` to fail until I placed `.npmrc` inside `tokentrim/` and removed the stray file.
 - Ran into a Windows PowerShell 5.1 command-chaining error (`&&` is not a valid statement separator), resolved by switching to `;` for single-line Git verification commands.
 - Had to refine regex unit parsing in `workloadParser.ts` so shorthand inputs like `"50k support chats/day"` accurately convert daily traffic into monthly request volume (`× 30`).
+- Ran into a TypeScript prop mismatch when wiring `AnnualImpactCard.tsx` into `src/app/page.tsx`, resolved by passing `recommendation.baselineCost` and `recommendation.optimizedCost` and moving the component outside the `<label>` wrapper to sit cleanly above `</section>`.
 **Tomorrow:** Build a side-by-side multi-provider cost comparison table, add shareable URL query parameters so users can bookmark or share specific cost scenarios, and complete customer discovery interviews.
