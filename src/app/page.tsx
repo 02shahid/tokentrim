@@ -8,7 +8,8 @@ import {
   getBestRecommendation,
 } from '@/lib/pricingEngine';
 import { parsePlainEnglishWorkload } from '@/lib/workloadParser';
-
+import ConfigSnippetCard from '@/components/ConfigSnippetCard';
+import AnnualImpactCard from '@/components/AnnualImpactCard';
 const TASK_LABELS: Record<TaskType, string> = {
   chat: 'Chat & Customer Support',
   classification: 'Classification & JSON Extraction',
@@ -217,7 +218,7 @@ export default function HomePage() {
         </section>
 
         {/* Main 2-Column Calculator Grid */}
-        <div className="grid gap-8 lg:grid-cols-12">
+        <div className="grid gap-8 lg:grid-cols-12 items-start">
           {/* Left Inputs Panel */}
           <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 lg:col-span-7">
             {/* Plain-English Workload Intake */}
@@ -420,6 +421,13 @@ export default function HomePage() {
                 </label>
               </div>
             </div>
+            <AnnualImpactCard
+              requestsPerMonth={requestsPerMonth}
+              avgInputTokens={avgInputTokens}
+              avgOutputTokens={avgOutputTokens}
+              currentMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
+              optimizedMonthlyCost={recommendation.optimizedCost.totalMonthlyCost}
+            />
           </section>
 
           {/* Right Results & Meterline Conversion Panel */}
@@ -515,6 +523,13 @@ export default function HomePage() {
             </div>
 
             {/* Meterline Lead-Gen Conversion Card */}
+            <ConfigSnippetCard
+              recommendedModelId={recommendation.recommendedModel.id}
+              recommendedModelName={recommendation.recommendedModel.name}
+              taskType={taskType}
+              cacheHitRate={cacheHitRate}
+              isAsyncBatchEligible={isAsyncBatchEligible}
+            />
             <div
               id="meterline-cta"
               className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6"
