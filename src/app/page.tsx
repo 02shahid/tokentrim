@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   MODELS,
   QualityRequirement,
@@ -8,6 +9,7 @@ import {
   getBestRecommendation,
 } from '@/lib/pricingEngine';
 import { parsePlainEnglishWorkload } from '@/lib/workloadParser';
+import ProviderComparisonTable from '@/components/ProviderComparisonTable';
 import ConfigSnippetCard from '@/components/ConfigSnippetCard';
 import AnnualImpactCard from '@/components/AnnualImpactCard';
 const TASK_LABELS: Record<TaskType, string> = {
@@ -97,19 +99,68 @@ export default function HomePage() {
   // Meterline Lead-Gen Capture State
   const [alertEmail, setAlertEmail] = useState<string>('');
   const [leadSubmitted, setLeadSubmitted] = useState<boolean>(false);
+  // Shareable URL State
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
-  const recommendation = useMemo(
-    () =>
-      getBestRecommendation({
-        taskType,
-        qualityRequirement,
-        currentModelId,
-        requestsPerMonth,
-        avgInputTokens,
-        avgOutputTokens,
-        cacheHitRate,
-        isAsyncBatchEligible,
-      }),
+  // Hydrate calculator inputs from URL query parameters on load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get('t') as TaskType | null;
+    const q = params.get('q') as QualityRequirement | null;
+    const m = params.get('m');
+    const req = params.get('req');
+    const inp = params.get('in');
+    const out = params.get('out');
+    const cache = params.get('cache');
+    const batch = params.get('batch');
+
+    if (t && t in TASK_LABELS) setTaskType(t);
+    if (q && q in QUALITY_LABELS) setQualityRequirement(q);
+    if (m && MODELS.some((model) => model.id === m)) setCurrentModelId(m);
+    if (req !== null && !Number.isNaN(Number(req))) setRequestsPerMonth(Math.max(0, Number(req)));
+    if (inp !== null && !Number.isNaN(Number(inp))) setAvgInputTokens(Math.max(0, Number(inp)));
+    if (out !== null && !Number.isNaN(Number(out))) setAvgOutputTokens(Math.max(0, Number(out)));
+    if (cache !== null && !Number.isNaN(Number(cache))) {
+      setCacheHitRate(Math.min(0.95, Math.max(0, Number(cache))));
+    }
+    if (batch === '1' || batch === '0') setIsAsyncBatchEligible(batch === '1');
+  }, []);
+
+  const handleCopyShareLink = async () => {
+    const params = new URLSearchParams({
+      t: taskType,
+      q: qualityRequirement,
+      m: currentModelId,
+      req: String(requestsPerMonth),
+      in: String(avgInputTokens),
+      out: String(avgOutputTokens),
+      cache: String(cacheHitRate),
+      batch: isAsyncBatchEligible ? '1' : '0',
+    });
+
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState(null, '', `?${params.toString()}`);
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
+    } catch {
+      window.prompt('Copy your shareable scenario link:', shareUrl);
+    }
+  };
+
+  const workload = useMemo(
+    () => ({
+      taskType,
+      qualityRequirement,
+      currentModelId,
+      requestsPerMonth,
+      avgInputTokens,
+      avgOutputTokens,
+      cacheHitRate,
+      isAsyncBatchEligible,
+    }),
     [
       taskType,
       qualityRequirement,
@@ -121,6 +172,19 @@ export default function HomePage() {
       isAsyncBatchEligible,
     ]
   );
+
+  const recommendation = useMemo(() => getBestRecommendation(workload), [workload]);
+  [
+    taskType,
+    qualityRequirement,
+    currentModelId,
+    requestsPerMonth,
+    avgInputTokens,
+    avgOutputTokens,
+    cacheHitRate,
+    isAsyncBatchEligible,
+  ]
+
 
   const applyPreset = (preset: (typeof PRESETS)[number]) => {
     setTaskType(preset.taskType);
@@ -179,12 +243,21 @@ export default function HomePage() {
               </span>
             </div>
           </div>
-          <a
-            href="#meterline-cta"
-            className="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
-          >
-            Set Real-Time Spend Alerts
-          </a>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-500/60 hover:text-emerald-300"
+            >
+              {copiedLink ? '✓ Link Copied!' : 'Share Scenario'}
+            </button>
+            <a
+              href="#meterline-cta"
+              className="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400"
+            >
+              Set Real-Time Spend Alerts
+            </a>
+          </div>
         </div>
       </header>
 
@@ -574,6 +647,11 @@ export default function HomePage() {
           </section>
         </div>
       </div>
+      <ProviderComparisonTable
+        workload={workload}
+        baselineMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
+        recommendedModelId={recommendation.recommendedModel.id}
+      />
     </main>
   );
 }
