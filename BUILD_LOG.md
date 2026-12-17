@@ -26,3 +26,13 @@
 - Had to refine regex unit parsing in `workloadParser.ts` so shorthand inputs like `"50k support chats/day"` accurately convert daily traffic into monthly request volume (`× 30`).
 - Ran into a TypeScript prop mismatch when wiring `AnnualImpactCard.tsx` into `src/app/page.tsx`, resolved by passing `recommendation.baselineCost` and `recommendation.optimizedCost` and moving the component outside the `<label>` wrapper to sit cleanly above `</section>`.
 **Tomorrow:** Build a side-by-side multi-provider cost comparison table, add shareable URL query parameters so users can bookmark or share specific cost scenarios, and complete customer discovery interviews.
+
+## Day 4
+2026-12-18
+**Hours worked:** 2.5
+**Shipped today:** Built the side-by-side multi-provider cost comparison table (`src/components/ProviderComparisonTable.tsx`) comparing all 18 models across 6 providers with provider filter pills and an eligible-only quality toggle, added shareable URL query parameters (`?t=...&q=...&m=...&req=...&in=...&out=...&cache=...&batch=...`) with a one-click **Share Scenario** copy button in `src/app/page.tsx`, built the Top 3 Alternative Providers mini-preview card (`src/components/TopAlternativesCard.tsx`) to highlight the next cheapest guardrail-passing models from other providers, balanced the two-column desktop layout by moving `ConfigSnippetCard.tsx` into the wider left column (`lg:col-span-7`), and deployed all updates live on Vercel.
+**Learned:** Memoizing a unified `workload` object keeps derived calculations and child components cleanly in sync, hydrating URL query parameters inside `useEffect` with `URLSearchParams` preserves Next.js static prerendering without extra `<Suspense>` boundaries, and moving wider code-snippet cards into the `col-span-7` column eliminates both empty vertical whitespace and horizontal code scrolling.
+**Stuck on:**
+- Hit a TypeScript error when wiring `ProviderComparisonTable.tsx` because `src/app/page.tsx` used separate state hooks instead of a single `workload` object; resolved by memoizing `workload` with `useMemo` and passing it to `getBestRecommendation`, `ProviderComparisonTable`, and `TopAlternativesCard`.
+- Noticed uneven vertical whitespace below the left calculator panel and a horizontal scrollbar inside `ConfigSnippetCard.tsx` on desktop; resolved by wrapping the left column in a `div` (`lg:col-span-7`) and relocating `ConfigSnippetCard.tsx` below the input panel.
+**Tomorrow:** Write `ARCHITECTURE.md` and `README.md` with system design trade-offs, live demo links, setup instructions, and screenshots.
