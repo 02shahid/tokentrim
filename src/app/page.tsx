@@ -12,6 +12,7 @@ import { parsePlainEnglishWorkload } from '@/lib/workloadParser';
 import ProviderComparisonTable from '@/components/ProviderComparisonTable';
 import ConfigSnippetCard from '@/components/ConfigSnippetCard';
 import AnnualImpactCard from '@/components/AnnualImpactCard';
+import TopAlternativesCard from '@/components/TopAlternativesCard';
 const TASK_LABELS: Record<TaskType, string> = {
   chat: 'Chat & Customer Support',
   classification: 'Classification & JSON Extraction',
@@ -596,6 +597,12 @@ export default function HomePage() {
             </div>
 
             {/* Meterline Lead-Gen Conversion Card */}
+            <TopAlternativesCard
+              workload={workload}
+              recommendedModelId={recommendation.recommendedModel.id}
+              recommendedProvider={recommendation.recommendedModel.provider}
+              baselineMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
+            />
             <ConfigSnippetCard
               recommendedModelId={recommendation.recommendedModel.id}
               recommendedModelName={recommendation.recommendedModel.name}
