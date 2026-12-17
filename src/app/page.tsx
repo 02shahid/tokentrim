@@ -293,216 +293,226 @@ export default function HomePage() {
 
         {/* Main 2-Column Calculator Grid */}
         <div className="grid gap-8 lg:grid-cols-12 items-start">
-          {/* Left Inputs Panel */}
-          <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 lg:col-span-7">
-            {/* Plain-English Workload Intake */}
-            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-              <div className="flex items-center justify-between">
-                <label
-                  htmlFor="natural-workload"
-                  className="text-xs font-semibold uppercase tracking-wider text-emerald-400"
-                >
-                  Quick Paste: Describe Your Workload in Plain English
-                </label>
-                <span className="text-[11px] text-slate-500">Auto-fills fields below</span>
-              </div>
-              <form onSubmit={handleParseWorkload} className="mt-2.5 flex flex-col gap-2 sm:flex-row">
-                <input
-                  id="natural-workload"
-                  type="text"
-                  value={naturalText}
-                  onChange={(e) => setNaturalText(e.target.value)}
-                  placeholder='e.g. "50k support chats/day on GPT-6.3 Astra with 1,200 system tokens and 300 output tokens"'
-                  className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-slate-700"
-                >
-                  Auto-Fill
-                </button>
-              </form>
-
-              {parseNotes.length > 0 && (
-                <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {parseNotes.map((note) => (
-                    <span
-                      key={note}
-                      className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300 ring-1 ring-emerald-500/20"
-                    >
-                      {note}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <h2 className="text-lg font-semibold text-white">1. Fine-Tune Your LLM Workload</h2>
-
-            {/* Current Model & Task Type */}
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Current Model
-                </label>
-                <select
-                  value={currentModelId}
-                  onChange={(e) => setCurrentModelId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                >
-                  {MODELS.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.provider} — {m.name} (${m.inputPerMillion}/${m.outputPerMillion} per 1M)
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Workload Task Type
-                </label>
-                <select
-                  value={taskType}
-                  onChange={(e) => setTaskType(e.target.value as TaskType)}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                >
-                  {Object.entries(TASK_LABELS).map(([key, label]) => (
-                    <option key={key} value={key}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Quality Bar Selector */}
-            <div>
-              <label className="mb-2 block text-xs font-medium text-slate-300">
-                Quality Requirement (Task Guardrail)
-              </label>
-              <div className="grid gap-2.5 sm:grid-cols-3">
-                {(Object.keys(QUALITY_LABELS) as QualityRequirement[]).map((q) => {
-                  const active = qualityRequirement === q;
-                  return (
-                    <button
-                      key={q}
-                      type="button"
-                      onClick={() => setQualityRequirement(q)}
-                      className={`rounded-xl border p-3 text-left transition ${active
-                        ? 'border-emerald-500 bg-emerald-500/10 text-white'
-                        : 'border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-700'
-                        }`}
-                    >
-                      <div className="text-xs font-semibold text-white">
-                        {QUALITY_LABELS[q].label}
-                      </div>
-                      <div className="mt-1 text-[11px] leading-snug text-slate-400">
-                        {QUALITY_LABELS[q].desc}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Volume & Token Counts */}
-            <div className="grid gap-4 sm:grid-cols-3">
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Requests / Month
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  step={1000}
-                  value={requestsPerMonth}
-                  onChange={(e) => setRequestsPerMonth(Math.max(0, Number(e.target.value)))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Avg Input Tokens / Req
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  step={100}
-                  value={avgInputTokens}
-                  onChange={(e) => setAvgInputTokens(Math.max(0, Number(e.target.value)))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1.5 block text-xs font-medium text-slate-300">
-                  Avg Output Tokens / Req
-                </label>
-                <input
-                  type="number"
-                  min={0}
-                  step={50}
-                  value={avgOutputTokens}
-                  onChange={(e) => setAvgOutputTokens(Math.max(0, Number(e.target.value)))}
-                  className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            {/* Caching & Async Batch Controls */}
-            <div className="grid gap-4 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <div>
-                <div className="mb-1.5 flex items-center justify-between">
-                  <label className="text-xs font-medium text-slate-300">
-                    Repeated Prompt / Cache Hit Rate
+          {/* Left Column */}
+          <div className="space-y-6 lg:col-span-7">
+            <section className="space-y-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
+              {/* Plain-English Workload Intake */}
+              <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div className="flex items-center justify-between">
+                  <label
+                    htmlFor="natural-workload"
+                    className="text-xs font-semibold uppercase tracking-wider text-emerald-400"
+                  >
+                    Quick Paste: Describe Your Workload in Plain English
                   </label>
-                  <span className="font-mono text-xs font-semibold text-emerald-400">
-                    {Math.round(cacheHitRate * 100)}%
-                  </span>
+                  <span className="text-[11px] text-slate-500">Auto-fills fields below</span>
                 </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={0.95}
-                  step={0.05}
-                  value={cacheHitRate}
-                  onChange={(e) => setCacheHitRate(Number(e.target.value))}
-                  className="w-full accent-emerald-500"
-                />
-                <p className="mt-1 text-[11px] text-slate-500">
-                  Share of input tokens in shared system prompts or static RAG docs.
-                </p>
+                <form onSubmit={handleParseWorkload} className="mt-2.5 flex flex-col gap-2 sm:flex-row">
+                  <input
+                    id="natural-workload"
+                    type="text"
+                    value={naturalText}
+                    onChange={(e) => setNaturalText(e.target.value)}
+                    placeholder='e.g. "50k support chats/day on GPT-6.3 Astra with 1,200 system tokens and 300 output tokens"'
+                    className="flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-slate-800 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-slate-700"
+                  >
+                    Auto-Fill
+                  </button>
+                </form>
+
+                {parseNotes.length > 0 && (
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {parseNotes.map((note) => (
+                      <span
+                        key={note}
+                        className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] text-emerald-300 ring-1 ring-emerald-500/20"
+                      >
+                        {note}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
-                <input
-                  id="batch-toggle"
-                  type="checkbox"
-                  checked={isAsyncBatchEligible}
-                  onChange={(e) => setIsAsyncBatchEligible(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-slate-600 accent-emerald-500"
-                />
-                <label htmlFor="batch-toggle" className="cursor-pointer">
-                  <div className="text-xs font-semibold text-white">
-                    Async / Batch Eligible (24h window)
-                  </div>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
-                    Applies 50% Batch API discount on supported providers (OpenAI, Anthropic,
-                    Google, Mistral, Groq).
-                  </p>
-                </label>
+              <h2 className="text-lg font-semibold text-white">1. Fine-Tune Your LLM Workload</h2>
+
+              {/* Current Model & Task Type */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    Current Model
+                  </label>
+                  <select
+                    value={currentModelId}
+                    onChange={(e) => setCurrentModelId(e.target.value)}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  >
+                    {MODELS.map((m) => (
+                      <option key={m.id} value={m.id}>
+                        {m.provider} — {m.name} (${m.inputPerMillion}/${m.outputPerMillion} per 1M)
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    Workload Task Type
+                  </label>
+                  <select
+                    value={taskType}
+                    onChange={(e) => setTaskType(e.target.value as TaskType)}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  >
+                    {Object.entries(TASK_LABELS).map(([key, label]) => (
+                      <option key={key} value={key}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
               </div>
-            </div>
-            <AnnualImpactCard
-              requestsPerMonth={requestsPerMonth}
-              avgInputTokens={avgInputTokens}
-              avgOutputTokens={avgOutputTokens}
-              currentMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
-              optimizedMonthlyCost={recommendation.optimizedCost.totalMonthlyCost}
+
+              {/* Quality Bar Selector */}
+              <div>
+                <label className="mb-2 block text-xs font-medium text-slate-300">
+                  Quality Requirement (Task Guardrail)
+                </label>
+                <div className="grid gap-2.5 sm:grid-cols-3">
+                  {(Object.keys(QUALITY_LABELS) as QualityRequirement[]).map((q) => {
+                    const active = qualityRequirement === q;
+                    return (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => setQualityRequirement(q)}
+                        className={`rounded-xl border p-3 text-left transition ${active
+                          ? 'border-emerald-500 bg-emerald-500/10 text-white'
+                          : 'border-slate-800 bg-slate-950/70 text-slate-400 hover:border-slate-700'
+                          }`}
+                      >
+                        <div className="text-xs font-semibold text-white">
+                          {QUALITY_LABELS[q].label}
+                        </div>
+                        <div className="mt-1 text-[11px] leading-snug text-slate-400">
+                          {QUALITY_LABELS[q].desc}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Volume & Token Counts */}
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    Requests / Month
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    step={1000}
+                    value={requestsPerMonth}
+                    onChange={(e) => setRequestsPerMonth(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    Avg Input Tokens / Req
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    step={100}
+                    value={avgInputTokens}
+                    onChange={(e) => setAvgInputTokens(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1.5 block text-xs font-medium text-slate-300">
+                    Avg Output Tokens / Req
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    step={50}
+                    value={avgOutputTokens}
+                    onChange={(e) => setAvgOutputTokens(Math.max(0, Number(e.target.value)))}
+                    className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {/* Caching & Async Batch Controls */}
+              <div className="grid gap-4 border-t border-slate-800 pt-5 sm:grid-cols-2">
+                <div>
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label className="text-xs font-medium text-slate-300">
+                      Repeated Prompt / Cache Hit Rate
+                    </label>
+                    <span className="font-mono text-xs font-semibold text-emerald-400">
+                      {Math.round(cacheHitRate * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={0.95}
+                    step={0.05}
+                    value={cacheHitRate}
+                    onChange={(e) => setCacheHitRate(Number(e.target.value))}
+                    className="w-full accent-emerald-500"
+                  />
+                  <p className="mt-1 text-[11px] text-slate-500">
+                    Share of input tokens in shared system prompts or static RAG docs.
+                  </p>
+                </div>
+
+                <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-3.5">
+                  <input
+                    id="batch-toggle"
+                    type="checkbox"
+                    checked={isAsyncBatchEligible}
+                    onChange={(e) => setIsAsyncBatchEligible(e.target.checked)}
+                    className="mt-1 h-4 w-4 rounded border-slate-600 accent-emerald-500"
+                  />
+                  <label htmlFor="batch-toggle" className="cursor-pointer">
+                    <div className="text-xs font-semibold text-white">
+                      Async / Batch Eligible (24h window)
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-slate-400">
+                      Applies 50% Batch API discount on supported providers (OpenAI, Anthropic,
+                      Google, Mistral, Groq).
+                    </p>
+                  </label>
+                </div>
+              </div>
+              <AnnualImpactCard
+                requestsPerMonth={requestsPerMonth}
+                avgInputTokens={avgInputTokens}
+                avgOutputTokens={avgOutputTokens}
+                currentMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
+                optimizedMonthlyCost={recommendation.optimizedCost.totalMonthlyCost}
+              />
+
+            </section>
+            <ConfigSnippetCard
+              recommendedModelId={recommendation.recommendedModel.id}
+              recommendedModelName={recommendation.recommendedModel.name}
+              taskType={taskType}
+              cacheHitRate={cacheHitRate}
+              isAsyncBatchEligible={isAsyncBatchEligible}
             />
-          </section>
+          </div>
 
           {/* Right Results & Meterline Conversion Panel */}
           <section className="space-y-6 lg:col-span-5">
@@ -603,13 +613,7 @@ export default function HomePage() {
               recommendedProvider={recommendation.recommendedModel.provider}
               baselineMonthlyCost={recommendation.baselineCost.totalMonthlyCost}
             />
-            <ConfigSnippetCard
-              recommendedModelId={recommendation.recommendedModel.id}
-              recommendedModelName={recommendation.recommendedModel.name}
-              taskType={taskType}
-              cacheHitRate={cacheHitRate}
-              isAsyncBatchEligible={isAsyncBatchEligible}
-            />
+
             <div
               id="meterline-cta"
               className="rounded-2xl border border-slate-800 bg-slate-900/80 p-6"
