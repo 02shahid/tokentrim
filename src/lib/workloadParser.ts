@@ -89,7 +89,9 @@ export function parsePlainEnglishWorkload(text: string): ParsedWorkload {
     }
 
     // 4. Detect Request Volume (supports "50k/day", "200,000 requests/month", "10k per day")
-    const volMatch = lower.match(/(\d[\d,.]*)\s*(k|m)?\s*(?:req|request|call|quer|chat|ticket|doc|message)s?(?:\s*(?:\/|per|a)\s*(day|daily|mo|month|monthly))?/);
+    const volMatch = lower.match(
+        /(\d[\d,.]*)\s*(k|m)?\s*(?:[a-z-]+\s+){0,2}(?:req(?:uest)?|call|quer(?:y|ie)|chat|ticket|doc(?:ument)?|message|summar(?:y|ie))s?(?:\s*(?:\/|per|a)\s*(day|daily|mo|month|monthly))?/
+    );
     if (volMatch) {
         let num = parseFloat(volMatch[1].replace(/,/g, ''));
         const suffix = volMatch[2];
