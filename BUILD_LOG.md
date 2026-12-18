@@ -36,3 +36,12 @@
 - Hit a TypeScript error when wiring `ProviderComparisonTable.tsx` because `src/app/page.tsx` used separate state hooks instead of a single `workload` object; resolved by memoizing `workload` with `useMemo` and passing it to `getBestRecommendation`, `ProviderComparisonTable`, and `TopAlternativesCard`.
 - Noticed uneven vertical whitespace below the left calculator panel and a horizontal scrollbar inside `ConfigSnippetCard.tsx` on desktop; resolved by wrapping the left column in a `div` (`lg:col-span-7`) and relocating `ConfigSnippetCard.tsx` below the input panel.
 **Tomorrow:** Write `ARCHITECTURE.md` and `README.md` with system design trade-offs, live demo links, setup instructions, and screenshots.
+
+## Day 5
+2026-12-19
+**Hours worked:** 1.0
+**Shipped today:** Authored `ARCHITECTURE.md` documenting the end-to-end system flow, deterministic pricing engine vs. plain-English parser separation, key engineering trade-offs, and future scalability path, and replaced the default Next.js boilerplate with a complete `README.md` featuring the live Vercel demo, feature overview, tech stack, local setup, and test commands.
+**Learned:** Documenting architectural trade-offs after core features are locked in keeps the docs 100% aligned with the actual codebase and makes the deterministic-math vs. client-side-execution decisions easy for reviewers to evaluate.
+**Stuck on:**
+- None today; all documentation aligned cleanly with the shipped Day 4 codebase.
+**Tomorrow:** Write `RETRO.md`, review all remaining deliverables from the project brief, and perform final end-to-end QA before submission.

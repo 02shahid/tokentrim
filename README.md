@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TokenTrim
 
-## Getting Started
+Deterministic LLM API cost calculator and optimization tool across 18 models from 6 providers, built for **Meterline**.
 
-First, run the development server:
+**Live Demo:** [https://tokentrim-liart.vercel.app/](https://tokentrim-liart.vercel.app/)
+
+---
+
+## Features
+
+- **Deterministic Cost Engine:** Calculates monthly spend across **18 models** from **OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq** using per-token, prompt caching, and async Batch API pricing—with zero LLM hallucination risk in the math.
+- **Plain-English Workload Intake:** Paste a natural-language description (e.g., `"50k support chats/day on GPT-6.3 Astra with 1,200 system tokens"`) to auto-fill volume, token counts, and model settings.
+- **Task-Specific Quality Guardrails:** Enforces `frontier`, `good_enough`, and `cheapest` quality tiers per task type (`chat`, `classification`, `summarisation`, `code_generation`, `rag_qa`, `agentic`) and excludes unsuitable models automatically.
+- **12-Month Run-Rate Projection:** Displays monthly token volume, annualized baseline vs. optimized spend, and projected 1-year savings.
+- **Top 3 Alternative Providers:** Highlights the next cheapest guardrail-passing models from competing providers right inside the calculator.
+- **Multi-Provider Comparison Table:** Side-by-side comparison of all 18 models with provider filter pills and an **Eligible for quality bar only** toggle.
+- **Copy-Paste Optimization Config:** Generates a ready-to-use TypeScript config object tagged for Meterline tracking.
+- **Shareable Scenario URLs:** One-click **Share Scenario** button encodes your exact workload into URL query parameters (`?t=...&q=...&m=...&req=...`) so anyone can open the same calculation.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router) & React
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **Testing:** Vitest (`src/lib/pricingEngine.test.ts`)
+- **Deployment:** Vercel
+
+---
+
+## Local Setup
 
 ```bash
+# 1. Clone the repository
+git clone [https://github.com/02shahid/tokentrim.git](https://github.com/02shahid/tokentrim.git)
+cd tokentrim
+
+# 2. Install dependencies (.npmrc handles legacy-peer-deps automatically)
+npm install
+
+# 3. Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
