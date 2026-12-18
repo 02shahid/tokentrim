@@ -39,9 +39,11 @@
 
 ## Day 5
 2026-12-19
-**Hours worked:** 1.0
-**Shipped today:** Authored `ARCHITECTURE.md` documenting the end-to-end system flow, deterministic pricing engine vs. plain-English parser separation, key engineering trade-offs, and future scalability path, and replaced the default Next.js boilerplate with a complete `README.md` featuring the live Vercel demo, feature overview, tech stack, local setup, and test commands.
-**Learned:** Documenting architectural trade-offs after core features are locked in keeps the docs 100% aligned with the actual codebase and makes the deterministic-math vs. client-side-execution decisions easy for reviewers to evaluate.
+**Hours worked:** 2.5
+**Shipped today:** Authored `ARCHITECTURE.md`, `README.md`, `PROMPTS.md`, and `TESTS.md`, set up the GitHub Actions CI pipeline (`.github/workflows/ci.yml`) running lint, Next.js typegen + TypeScript type-checking, and Vitest unit tests on every push to `main`, added 4 new parser unit tests (`src/lib/workloadParser.test.ts`) bringing the suite to 9 passing tests, fixed a real regex bug in `src/lib/workloadParser.ts` so adjective-prefixed phrases like `"50k support chats/day"` parse cleanly, and achieved a green CI checkmark on `main`.
+**Learned:** Writing unit tests for natural-language regex parsers immediately exposes real-world phrasing gaps, `legacy-peer-deps=true` can omit `vite` which `vitest` needs at startup, and Next.js App Router CI pipelines must run `npx next typegen` before `npx tsc --noEmit` so generated types like `LayoutProps` exist on fresh runners.
 **Stuck on:**
-- None today; all documentation aligned cleanly with the shipped Day 4 codebase.
-**Tomorrow:** Write `RETRO.md`, review all remaining deliverables from the project brief, and perform final end-to-end QA before submission.
+- `npx vitest run` failed initially with `ERR_MODULE_NOT_FOUND` for `vite`; resolved by installing `vite` as a devDependency (`npm install -D vite`).
+- New parser tests caught `volMatch` in `src/lib/workloadParser.ts` returning `undefined` when adjectives appeared between the number and unit; resolved by updating the regex to allow up to 2 optional modifier words.
+- GitHub Actions CI failed on `npm run lint` (unescaped apostrophes and synchronous `setState` inside `useEffect` in `src/app/page.tsx`) and then on `tsc --noEmit` (`Cannot find name 'LayoutProps'`); resolved by escaping apostrophes, deferring URL hydration with `queueMicrotask`, and running `npx next typegen` before `npx tsc --noEmit`.
+**Tomorrow:** Write the entrepreneurial docs (`GTM.md`, `UNIT_ECONOMICS.md`, `LANDING_COPY.md`, `METRICS.md`), complete `RETRO.md`, and log 3 real developer/founder interviews in `CUSTOMER_CONVERSATIONS.md`.
