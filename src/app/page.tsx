@@ -114,17 +114,18 @@ export default function HomePage() {
     const out = params.get('out');
     const cache = params.get('cache');
     const batch = params.get('batch');
-
-    if (t && t in TASK_LABELS) setTaskType(t);
-    if (q && q in QUALITY_LABELS) setQualityRequirement(q);
-    if (m && MODELS.some((model) => model.id === m)) setCurrentModelId(m);
-    if (req !== null && !Number.isNaN(Number(req))) setRequestsPerMonth(Math.max(0, Number(req)));
-    if (inp !== null && !Number.isNaN(Number(inp))) setAvgInputTokens(Math.max(0, Number(inp)));
-    if (out !== null && !Number.isNaN(Number(out))) setAvgOutputTokens(Math.max(0, Number(out)));
-    if (cache !== null && !Number.isNaN(Number(cache))) {
-      setCacheHitRate(Math.min(0.95, Math.max(0, Number(cache))));
-    }
-    if (batch === '1' || batch === '0') setIsAsyncBatchEligible(batch === '1');
+    queueMicrotask(() => {
+      if (t && t in TASK_LABELS) setTaskType(t);
+      if (q && q in QUALITY_LABELS) setQualityRequirement(q);
+      if (m && MODELS.some((model) => model.id === m)) setCurrentModelId(m);
+      if (req !== null && !Number.isNaN(Number(req))) setRequestsPerMonth(Math.max(0, Number(req)));
+      if (inp !== null && !Number.isNaN(Number(inp))) setAvgInputTokens(Math.max(0, Number(inp)));
+      if (out !== null && !Number.isNaN(Number(out))) setAvgOutputTokens(Math.max(0, Number(out)));
+      if (cache !== null && !Number.isNaN(Number(cache))) {
+        setCacheHitRate(Math.min(0.95, Math.max(0, Number(cache))));
+      }
+      if (batch === '1' || batch === '0') setIsAsyncBatchEligible(batch === '1');
+    });
   }, []);
 
   const handleCopyShareLink = async () => {
@@ -632,7 +633,7 @@ export default function HomePage() {
 
               {leadSubmitted ? (
                 <div className="mt-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 p-3.5 text-xs text-emerald-200">
-                  You're on the list! We'll send your custom{' '}
+                  You&apos;re on the list! We&apos;ll send your custom{' '}
                   <strong>{recommendation.recommendedModel.name}</strong> cost benchmark and
                   Meterline live alert setup to <strong>{alertEmail}</strong>.
                 </div>
