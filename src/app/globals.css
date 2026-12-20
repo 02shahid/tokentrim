@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --bg: #141415;
+  --bg-inset: #0f0f10;
+  --surface: #19191b;
+  --surface-raised: #232325;
+  --surface-hover: #1f1f22;
+  --border: rgba(237, 237, 237, 0.08);
+  --border-strong: rgba(237, 237, 237, 0.16);
+  --text-primary: #ededed;
+  --text-secondary: #a1a1a6;
+  --text-muted: #85858b;
+  --positive: #4cc38a;
+  --negative: #e5484d;
+  --ease-out-ui: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-inset: var(--bg-inset);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-hover: var(--surface-hover);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 0.35;
+  }
+
+  /* Quiet graphite range slider */
+  input[type="range"].tt-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--surface-raised);
+    outline: none;
+  }
+
+  input[type="range"].tt-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--text-primary);
+    border: 1px solid var(--bg-inset);
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out-ui), background-color 140ms var(--ease-out-ui);
+  }
+
+  input[type="range"].tt-slider::-webkit-slider-thumb:hover {
+    background: #ffffff;
+  }
+
+  input[type="range"].tt-slider::-webkit-slider-thumb:active {
+    transform: scale(0.94);
+  }
+
+  input[type="range"].tt-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--text-primary);
+    border: 1px solid var(--bg-inset);
+    cursor: pointer;
+    transition: transform 140ms var(--ease-out-ui), background-color 140ms var(--ease-out-ui);
+  }
+
+  input[type="range"].tt-slider:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 3px rgba(237, 237, 237, 0.28);
+  }
+
+  input[type="range"].tt-slider:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 3px rgba(237, 237, 237, 0.28);
+  }
+
+  /* Quiet graphite checkbox */
+  input[type="checkbox"].tt-check {
+    accent-color: #ededed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes tt-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tt-enter {
+  animation: tt-enter 380ms var(--ease-out-ui) both;
+}
+
+.tt-enter-delayed {
+  animation: tt-enter 380ms var(--ease-out-ui) 60ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-enter,
+  .tt-enter-delayed {
+    animation: none;
+  }
 }
