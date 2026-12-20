@@ -1,7 +1,7 @@
 # Customer Conversations & Discovery Notes
 
 ## Summary of Outreach (Dec 20, 2026)
-To validate TokenTrim (`https://tokentrim-liart.vercel.app/`) before launch, I reached out to student developers, interns, and indie builders across WhatsApp, LinkedIn, and Reddit. I asked three focused questions:
+To validate TokenTrim (`https://tokentrim-liart.vercel.app/`) before launch, I reached out to student developers, interns, freelancers, and indie builders across WhatsApp, LinkedIn, and Reddit. I asked three focused questions:
 1. Which LLM APIs do you use and roughly how much do you spend monthly?
 2. Does the TokenTrim savings breakdown feel realistic and clear?
 3. What is one thing missing—or one thing that would make you trust it enough to act on it?
@@ -24,6 +24,14 @@ To validate TokenTrim (`https://tokentrim-liart.vercel.app/`) before launch, I r
   1. **Trust & Verifiability:** Because TokenTrim is a new tool, developers won't blindly trust pricing numbers unless the sources are visible right in the UI. Surfacing clickable links to each provider's official pricing page (already tracked in `PRICING_SOURCES.md`) and a clear *"Rates verified"* badge directly inside the comparison table will close this credibility gap.
   2. **INR Budgeting:** This is the second builder in a row thinking in INR (`300–600 INR/mo`), reinforcing the value of a local currency toggle.
 
+### Conversation 3 — Freelancer, Anonymized (WhatsApp, Dec 20, 2026)
+- **Current Stack & Spend:** Uses **Claude Sonnet** and **OpenAI** APIs, spending roughly **500–3,000 INR/month** on freelance client and personal work.
+- **Reaction to TokenTrim:** Confirmed the numbers felt realistic after independently spot-checking them: `"Felt realistic cause I have searched some prices according to your data and they were correct."`
+- **Key Objection / Missing Piece:** Wants visible data backing and ongoing maintenance: `"Data would make me trust it and looking for future adjustments."`
+- **Product Takeaway:**
+  1. **Verifiable Data & Freshness:** Independently verifying rates built immediate trust, reinforcing Conversation 2—surfacing official source links and a visible *"Last updated"* changelog/feed so users know rates stay current when providers change pricing will directly convert skeptical visitors.
+  2. **INR Budgeting (3 for 3):** All three interviewees think in INR (free tier → 300–600 INR → 500–3,000 INR), making a client-side currency switcher the #1 quick-win feature for post-launch.
+
 ### Screened / Disqualified Lead — Reddit User (`u/HorrorWing91`, Dec 20, 2026)
 - **Context:** Replied within minutes agreeing to test the live app (`"Yeah, I'll give it a try and share my honest feedback."`), but clarified they only use free web chat versions rather than paid LLM APIs.
 - **Product Takeaway:** Logged as non-ICP to keep discovery focused on developers paying for API tokens. Distribution should target communities where developers actively manage API keys and billing rather than general AI chat audiences.
@@ -39,6 +47,6 @@ Alongside direct outreach, reviewing recurring discussions across developer foru
 ---
 
 ## 3. Actionable Next Steps for TokenTrim
-1. **Surface Pricing Sources in the UI:** Add direct links to official provider pricing docs and a *"Last verified"* timestamp in the calculator so new users can audit every rate in one click (directly addressing Conversation 2).
-2. **Add a Local Currency Toggle (USD / INR / EUR):** Directly addresses feedback from Conversations 1 and 2 for international and student developers budgeting in INR.
+1. **Surface Pricing Sources & Update History in the UI:** Add direct links to official provider pricing docs and a visible *"Last verified / changelog"* indicator so users can audit rates in one click and trust future price adjustments (directly addressing Conversations 2 and 3).
+2. **Add a Local Currency Toggle (USD / INR / EUR):** Directly addresses feedback across all three conversations for international, freelance, and student developers budgeting in INR.
 3. **Surface Free-Tier vs. Paid Thresholds:** Help early-stage builders on Groq or Gemini free tiers estimate what their bill will look like once they scale past rate limits.
